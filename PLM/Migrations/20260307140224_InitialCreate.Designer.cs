@@ -12,8 +12,8 @@ using PLM.Data;
 namespace PLM.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260305223624_TestConnection")]
-    partial class TestConnection
+    [Migration("20260307140224_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -54,8 +54,9 @@ namespace PLM.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("Role")
-                        .HasColumnType("int");
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("IdUtilisateur");
 

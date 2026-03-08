@@ -1,10 +1,16 @@
-﻿using PLM.Models;
+﻿using PLM.Models; // pour User
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace PLM.Repositories
 {
     public interface IUserRepository
     {
-        Task<User?> GetByEmailAsync(string email); // nullable
+        Task<IEnumerable<User>> GetAllAsync();
+        Task<User?> GetByIdAsync(int id);
+        Task<User?> GetByEmailAsync(string email);
         Task AddAsync(User user);
+        Task UpdateAsync(User user);
+        Task DeleteAsync(User user);
     }
 }

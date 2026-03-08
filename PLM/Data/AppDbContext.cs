@@ -11,5 +11,15 @@ namespace PLM.Data
         }
 
         public DbSet<User> Utilisateurs { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // Stocke l'enum RoleEnum en string dans la base
+            modelBuilder.Entity<User>()
+                .Property(u => u.Role)
+                .HasConversion<string>();
+
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }

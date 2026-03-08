@@ -5,9 +5,10 @@ namespace PLM.Models
 {
     public enum RoleEnum
     {
-        Designer,
-        ServiceMarketing,
-        Ingenieurtextille,
+        Styliste,
+        ResponsableMarketing,
+        Ingenieurtextile,
+        ResponsableAchat,
         ResponsableQualite,
         Admin
     }
