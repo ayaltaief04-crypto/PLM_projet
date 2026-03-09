@@ -1,0 +1,65 @@
+.admin-panel {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; // Centre tout le contenu (titre + tableau)
+  background-color: #f8f9fa;
+  min-height: 100vh;
+
+  .header {
+    width: 90%; // Largeur du bloc titre
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    h2 { color: #2c3e50; margin: 0; font-family: 'Segoe UI', sans-serif; }
+  }
+}
+
+.plm-table {
+  width: 90%;
+  max-width: 1000px;
+  border-collapse: collapse; // Fusionne les bordures
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden; // Pour les coins arrondis
+  border: 1px solid #dee2e6; // Bordure extérieure du tableau
+
+  th, td {
+    padding: 15px;
+    text-align: center; // Centre le texte à l'intérieur des cellules
+    border: 1px solid #dee2e6; // Bordures entre chaque case
+  }
+
+  th {
+    background-color: #34495e; // Couleur foncée pro pour l'entête
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2; // Effet zébré pour la lecture
+  }
+
+  tr:hover {
+    background-color: #ebf5fb; // Effet au survol de la souris
+  }
+}
+
+// Style des boutons dans le tableau
+.btn-edit, .btn-delete {
+  padding: 6px 12px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-edit { background: #3498db; color: white; }
+.btn-delete { background: #e74c3c; color: white; }

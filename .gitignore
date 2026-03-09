@@ -1,4 +1,4 @@
-# Visual Studio
+dotnet restore# Visual Studio
 .vs/
 *.suo
 *.user
@@ -26,3 +26,4 @@ _ReSharper*/
 
 # Visual Studio Code
 .vscode/
+node_modules

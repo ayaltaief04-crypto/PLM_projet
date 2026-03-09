@@ -12,13 +12,13 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 // ----------------------
-// 1?? DbContext
+// 1. DbContext
 // ----------------------
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // ----------------------
-// 2?? Repositories & Services
+// 2. Repositories & Services
 // ----------------------
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -27,24 +27,32 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 
 // ----------------------
-// 3?? Controllers avec JSON Enum support
+// 3. CORS (NOUVEAU : Autorise Angular)
+// ----------------------
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular",
+        policy => policy.WithOrigins("http://localhost:4200")
+                        .AllowAnyMethod()
+                        .AllowAnyHeader());
+});
+
+// ----------------------
+// 4. Controllers
 // ----------------------
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
-        // Convertit les enums en string et inversement
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
 
 // ----------------------
-// 4?? Swagger + JWT
+// 5. Swagger + JWT
 // ----------------------
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "PLM API", Version = "v1" });
-
-    // JWT Bearer
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -52,35 +60,24 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Entrer le token JWT : Bearer {votre token}"
+        Description = "Entrer le token JWT"
     });
-
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
+            new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } },
             new string[] {}
         }
     });
 });
 
 // ----------------------
-// 5?? JWT Authentication
+// 6. JWT Authentication
 // ----------------------
-var jwtKey = builder.Configuration["Jwt:Key"]
-    ?? throw new InvalidOperationException("La clé JWT n'est pas définie dans appsettings.json.");
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "Cle_Super_Secrete_De_Mon_Projet_PFE_2026";
 var key = Encoding.UTF8.GetBytes(jwtKey);
-var issuer = builder.Configuration["Jwt:Issuer"]
-    ?? throw new InvalidOperationException("Issuer JWT manquant.");
-var audience = builder.Configuration["Jwt:Audience"]
-    ?? throw new InvalidOperationException("Audience JWT manquant.");
+var issuer = builder.Configuration["Jwt:Issuer"] ?? "PLM";
+var audience = builder.Configuration["Jwt:Audience"] ?? "PLM";
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -99,34 +96,25 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-// ----------------------
-// 6?? Build App
-// ----------------------
 var app = builder.Build();
 
 // ----------------------
-// 7?? Middleware
+// 7. Middleware (L'ordre est CRITIQUE)
 // ----------------------
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "PLM API V1");
-    c.RoutePrefix = string.Empty; // Swagger s’ouvre à la racine
+    c.RoutePrefix = string.Empty;
 });
 
 app.UseHttpsRedirection();
+
+// NOUVEAU : Doit Ãªtre AVANT Authentication et Authorization
+app.UseCors("AllowAngular"); 
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-// ----------------------
-// 8?? Optionnel : Migration automatique
-// ----------------------
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    // db.Database.Migrate(); // Décommente si tu veux appliquer automatiquement les migrations
-}
-
-// ----------------------
 app.Run();

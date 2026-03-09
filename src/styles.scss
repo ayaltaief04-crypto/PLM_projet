@@ -1,0 +1,113 @@
+/* You can add global styles to this file, and also import other style files */
+/* --- VARIABLES ET RESET --- */
+:root {
+  --primary: #2c3e50;    /* Bleu sombre industriel */
+  --secondary: #3498db;  /* Bleu PLM */
+  --success: #27ae60;
+  --danger: #e74c3c;
+  --bg-light: #f4f7f6;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--primary);
+}
+
+* { box-sizing: border-box; }
+
+/* --- STYLE DU LOGIN (AUTH) --- */
+.auth-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, #4ca1af 100%);
+}
+
+.login-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-card h1 { margin-bottom: 25px; color: var(--primary); }
+.login-card h1 span { color: var(--secondary); }
+
+.form-group { margin-bottom: 15px; text-align: left; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+.form-group input { 
+  width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; 
+  outline: none; transition: 0.3s;
+}
+.form-group input:focus { border-color: var(--secondary); }
+
+.btn-login {
+  width: 100%; padding: 12px; background: var(--secondary); color: white;
+  border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 10px;
+}
+.btn-login:hover { background: #2980b9; }
+
+/* --- STYLE DU DASHBOARD (LAYOUT) --- */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--secondary);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.sidebar nav { flex: 1; }
+.sidebar nav a {
+  display: block;
+  color: #bdc3c7;
+  padding: 12px;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+.sidebar nav a:hover, .sidebar nav a.active {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.logout-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.main-content header {
+  border-bottom: 2px solid #eee;
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+}

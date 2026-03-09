@@ -1,0 +1,67 @@
+<div class="admin-panel">
+  <div class="header">
+    <h2>Gestion des Utilisateurs PLM</h2>
+    <button class="btn-primary" (click)="openAdd()">+ Nouvel Utilisateur</button>
+  </div>
+
+  <table class="plm-table">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Rôle Métier</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.nom }}</td>
+        <td>{{ u.email }}</td>
+        <td><span class="badge">{{ roles[u.role] }}</span></td>
+        <td>
+          <span [class]="u.actif ? 'status-active' : 'status-inactive'">
+            {{ u.actif ? 'Actif' : 'Inactif' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn-edit" (click)="openEdit(u)">Modifier</button>
+          <button class="btn-delete" (click)="delete(u.idUtilisateur!)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="modal-overlay" *ngIf="showModal">
+    <div class="modal-card">
+      <h3>{{ isEditMode ? 'Modifier' : 'Ajouter' }} l'utilisateur</h3>
+      
+      <div class="form-group">
+        <label for="nom-input">Nom complet</label>
+        <input id="nom-input" [(ngModel)]="userForm.nom" type="text" placeholder="Ex: Jean Dupont">
+      </div>
+
+      <div class="form-group">
+        <label for="email-input">Email professionnel</label>
+        <input id="email-input" [(ngModel)]="userForm.email" type="email" placeholder="email@entreprise.com">
+      </div>
+
+      <div class="form-group" *ngIf="!isEditMode">
+        <label for="pass-input">Mot de passe</label>
+        <input id="pass-input" [(ngModel)]="userForm.motDePasse" type="password">
+      </div>
+
+      <div class="form-group">
+        <label for="role-select">Rôle PLM</label>
+        <select id="role-select" [(ngModel)]="userForm.role">
+          <option *ngFor="let r of roles; let i = index" [value]="i">{{ r }}</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="showModal = false">Annuler</button>
+        <button class="btn-save" (click)="save()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>

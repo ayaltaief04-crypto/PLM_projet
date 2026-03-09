@@ -1,0 +1,50 @@
+<div class="login-container">
+  <div class="login-card">
+    
+    <div class="logo-section">
+      <h1>PLM<span>Pro</span></h1>
+      <p>Connectez-vous a votre espace </p>
+    </div>
+
+    <div *ngIf="erreur" class="error-notification">
+      {{ erreur }}
+    </div>
+
+    <form (submit)="onSubmit()">
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          [(ngModel)]="email" 
+          placeholder="nom@entreprise.com" 
+          autocomplete="email"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="motDePasse" 
+          placeholder="••••••••" 
+          autocomplete="current-password"
+          required>
+      </div>
+
+      <button type="submit" class="btn-login">
+        Se connecter 
+      </button>
+
+    </form>
+
+    <div class="footer-links">
+      Difficultés de connexion ? <a href="#">Aide technique</a>
+    </div>
+
+  </div>
+</div>
