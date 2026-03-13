@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PLM.DTOs;
 using PLM.Services;
-using System.Text.Json.Serialization;
 
 namespace PLM.Controllers
 {
@@ -16,29 +15,27 @@ namespace PLM.Controllers
             _service = service;
         }
 
-        [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] UserRegisterDto dto) // ✅ ajout de [FromBody]
-        {
-            var token = await _service.RegisterAsync(dto);
-
-            if (token == null)
-            {
-                return BadRequest(new { message = "Impossible de créer l'utilisateur. Vérifiez les informations." });
-            }
-
-            return Ok(new { token });
-        }
-
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] UserLoginDto dto) // ✅ ajout de [FromBody]
+        public async Task<IActionResult> Login([FromBody] UserLoginDto dto)
         {
             var token = await _service.LoginAsync(dto);
+            if (token == null) return Unauthorized(new { message = "Email ou mot de passe incorrect." });
 
-            if (token == null)
-            {
-                return Unauthorized(new { message = "Email ou mot de passe incorrect." });
-            }
+            var user = await _service.GetUserByEmailAsync(dto.Email);
+            if (user == null) return Unauthorized(new { message = "Utilisateur non trouvé." });
 
+            return Ok(new { 
+                token = token, 
+                role = (int)user.Role,      // Le 5 pour l'admin
+                userId = user.IdUtilisateur 
+            });
+        }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
+        {
+            var token = await _service.RegisterAsync(dto);
+            if (token == null) return BadRequest(new { message = "Erreur inscription" });
             return Ok(new { token });
         }
     }

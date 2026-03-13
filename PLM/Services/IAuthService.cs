@@ -1,4 +1,5 @@
 ﻿using PLM.DTOs;
+using PLM.Models;
 
 namespace PLM.Services
 {
@@ -6,5 +7,6 @@ namespace PLM.Services
     {
         Task<string?> RegisterAsync(UserRegisterDto dto);
         Task<string?> LoginAsync(UserLoginDto dto);
+        Task<User?> GetUserByEmailAsync(string email); // ✅ Déclaré
     }
 }

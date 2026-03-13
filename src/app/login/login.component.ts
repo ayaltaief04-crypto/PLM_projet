@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../services/auth.service';
-import { Router } from '@angular/router'; // 1. AJOUTER L'IMPORT DU ROUTER
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,15 +12,9 @@ export class LoginComponent {
   motDePasse: string = '';
   erreur: string = '';
 
-  // 2. AJOUTER LE ROUTER DANS LE CONSTRUCTEUR
-  constructor(
-    private authService: AuthService, 
-    private router: Router
-  ) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   onSubmit(): void {
-    this.erreur = '';
-
     if (!this.email || !this.motDePasse) {
       this.erreur = 'Veuillez remplir tous les champs.';
       return;
@@ -28,25 +22,20 @@ export class LoginComponent {
 
     this.authService.login(this.email, this.motDePasse).subscribe({
       next: (res) => {
-        console.log('Connexion réussie', res);
+        console.log("Données reçues du Backend :", res);
+        // ✅ Correction : On passe maintenant les 3 arguments (token, role, userId)
+        // res.userId vient de l'objet JSON envoyé par ton nouveau code C#
+        this.authService.saveSession(res.token, res.role, res.userId);
 
-        // 3. STOCKER LE TOKEN (Indispensable pour rester connecté)
-        if (res.token) {
-          localStorage.setItem('token', res.token);
+        // Redirection basée sur le rôle
+        if (res.role == 5) {
+          this.router.navigate(['/admin/users']);
+        } else {
+          this.router.navigate(['/dashboard']);
         }
-
-        // 4. REDIRIGER L'UTILISATEUR (Vers ton dashboard ou accueil)
-        this.router.navigate(['/dashboard']); 
       },
       error: (err) => {
-        console.error('Erreur de connexion:', err);
-        
-        // Gestion plus précise de l'erreur
-        if (err.status === 0) {
-          this.erreur = 'Le serveur est hors ligne ou erreur CORS.';
-        } else {
-          this.erreur = 'Email ou mot de passe incorrect.';
-        }
+        this.erreur = err.status === 0 ? 'Serveur injoignable' : 'Identifiants incorrects';
       }
     });
   }

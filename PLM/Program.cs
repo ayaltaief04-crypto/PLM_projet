@@ -28,7 +28,6 @@ builder.Services.AddScoped<IUserService, UserService>();
 
 // ----------------------
 // 3. CORS (NOUVEAU : Autorise Angular)
-// ----------------------
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular",
@@ -36,14 +35,17 @@ builder.Services.AddCors(options =>
                         .AllowAnyMethod()
                         .AllowAnyHeader());
 });
-
 // ----------------------
 // 4. Controllers
 // ----------------------
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
+        // 1. Transforme l'Enum en texte ("Styliste") au lieu de 0
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        
+        // 2. Garde le nom EXACT des propriétés (Role au lieu de role)
+        options.JsonSerializerOptions.PropertyNamingPolicy = null; 
     });
 
 // ----------------------

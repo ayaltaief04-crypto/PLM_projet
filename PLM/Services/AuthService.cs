@@ -19,15 +19,9 @@ namespace PLM.Services
 
         public async Task<string?> RegisterAsync(UserRegisterDto dto)
         {
-            // Vérifie si l'email existe déjà
             var existingUser = await _repository.GetByEmailAsync(dto.Email);
-            if (existingUser != null)
-            {
-                // retourne null si email déjà utilisé
-                return null;
-            }
+            if (existingUser != null) return null;
 
-            // Crée le nouvel utilisateur
             var user = new User
             {
                 Nom = dto.Nom,
@@ -37,23 +31,20 @@ namespace PLM.Services
             };
 
             await _repository.AddAsync(user);
-
-            // Génère et retourne le token JWT
             return _jwtHelper.GenerateToken(user);
         }
 
         public async Task<string?> LoginAsync(UserLoginDto dto)
         {
             var user = await _repository.GetByEmailAsync(dto.Email);
-
-            if (user == null || !BCrypt.Net.BCrypt.Verify(dto.MotDePasse, user.MotDePasse))
-            {
-                // retourne null si login invalide
-                return null;
-            }
-
-            // Génère et retourne le token JWT
+            if (user == null || !BCrypt.Net.BCrypt.Verify(dto.MotDePasse, user.MotDePasse)) return null;
             return _jwtHelper.GenerateToken(user);
+        }
+
+        // ✅ AJOUT DE LA MÉTHODE MANQUANTE
+        public async Task<User?> GetUserByEmailAsync(string email)
+        {
+            return await _repository.GetByEmailAsync(email);
         }
     }
 }
